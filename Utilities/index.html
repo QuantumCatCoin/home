@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantumCat C13 · 后量子生态发展研究报告</title>
+<style>
+  :root{
+    --bg:#0a0e1a;
+    --bg-soft:#0f1526;
+    --card:#131a2e;
+    --card-2:#182036;
+    --line:#25304d;
+    --txt:#e6ecf8;
+    --txt-dim:#9aa8c7;
+    --txt-faint:#67748f;
+    --cyan:#4dd8e6;
+    --cyan-dim:#2aa8b5;
+    --violet:#8f7bff;
+    --gold:#e8c06a;
+    --green:#5ed49a;
+    --red:#e88a8a;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    font-size:15.5px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px 80px}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    position:relative;
+    padding:90px 28px 70px;
+    text-align:center;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 620px 340px at 50% -80px, rgba(77,216,230,.14), transparent 65%),
+      radial-gradient(ellipse 500px 300px at 80% 120%, rgba(143,123,255,.10), transparent 65%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;max-width:880px;margin:0 auto}
+  .hero .tag{
+    display:inline-block;
+    font-size:12.5px;letter-spacing:.35em;
+    color:var(--cyan);
+    border:1px solid rgba(77,216,230,.35);
+    border-radius:999px;
+    padding:5px 18px 5px 22px;
+    margin-bottom:26px;
+    font-weight:600;
+  }
+  .hero h1{
+    font-size:clamp(28px,5vw,46px);
+    line-height:1.28;
+    font-weight:800;
+    letter-spacing:.02em;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(92deg,#7fe7f0 0%,#8f7bff 60%,#e8c06a 110%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{
+    margin-top:20px;color:var(--txt-dim);
+    font-size:16.5px;max-width:640px;margin-left:auto;margin-right:auto;
+  }
+  .hero .meta{
+    margin-top:34px;font-size:13px;color:var(--txt-faint);
+    display:flex;gap:26px;justify-content:center;flex-wrap:wrap;
+  }
+  .hero .meta b{color:var(--txt-dim);font-weight:600}
+
+  /* ---------- TOC ---------- */
+  nav.toc{
+    margin:26px auto 0;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+    position:relative;
+  }
+  nav.toc a{
+    color:var(--txt-dim);text-decoration:none;
+    font-size:13.5px;
+    border:1px solid var(--line);
+    background:rgba(19,26,46,.7);
+    border-radius:8px;padding:6px 14px;
+    transition:all .2s;
+  }
+  nav.toc a:hover{color:var(--cyan);border-color:rgba(77,216,230,.5)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:84px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:34px}
+  .sec-num{
+    font-family:var(--mono);
+    font-size:15px;color:var(--cyan);
+    letter-spacing:.15em;white-space:nowrap;
+  }
+  .sec-head h2{font-size:clamp(21px,3.4vw,28px);font-weight:750;letter-spacing:.02em}
+
+  h3.sub-h{
+    font-size:18.5px;font-weight:700;margin:44px 0 16px;
+    display:flex;align-items:center;gap:12px;
+  }
+  h3.sub-h::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,var(--cyan),var(--violet));
+    flex:none;
+  }
+  h4.mini-h{font-size:15.5px;font-weight:700;margin:28px 0 10px;color:var(--gold)}
+
+  p{margin:14px 0;color:var(--txt)}
+  p.lead{font-size:16.5px;color:var(--txt)}
+  .dim{color:var(--txt-dim)}
+  .faint{color:var(--txt-faint);font-size:13px}
+  strong{color:#fff}
+  em{font-style:normal;color:var(--cyan);font-weight:600}
+
+  ul.list,ol.list{margin:14px 0 14px 4px;padding-left:20px}
+  ul.list li,ol.list li{margin:9px 0;color:var(--txt)}
+  ul.list li::marker{color:var(--cyan-dim)}
+  ol.list li::marker{color:var(--cyan-dim);font-family:var(--mono);font-weight:700}
+
+  /* cards */
+  .cards{display:grid;gap:16px;margin:22px 0}
+  .cards.c2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .cards.c3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px;
+  }
+  .card .k{
+    font-size:12.5px;letter-spacing:.18em;color:var(--cyan);
+    font-family:var(--mono);font-weight:700;margin-bottom:8px;
+    text-transform:uppercase;
+  }
+  .card h5{font-size:16px;font-weight:700;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--txt-dim);margin:6px 0}
+  .card.hl{border-color:rgba(77,216,230,.45);background:linear-gradient(160deg,rgba(77,216,230,.08),var(--card) 55%)}
+
+  /* callouts */
+  .callout{
+    border-left:4px solid var(--cyan);
+    background:rgba(77,216,230,.06);
+    border-radius:0 12px 12px 0;
+    padding:16px 20px;margin:24px 0;
+    font-size:14.5px;color:var(--txt);
+  }
+  .callout.warn{border-color:var(--gold);background:rgba(232,192,106,.07)}
+  .callout.risk{border-color:var(--red);background:rgba(232,138,138,.07)}
+  .callout b{color:#fff}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+  th{
+    background:var(--card-2);color:var(--txt);
+    text-align:left;padding:12px 16px;font-weight:700;
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  td{padding:11px 16px;border-bottom:1px solid rgba(37,48,77,.55);color:var(--txt-dim);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--txt)}
+  td .good{color:var(--green)}
+  td .bad{color:var(--red)}
+  td .mid{color:var(--gold)}
+
+  /* code / addresses */
+  .addr{
+    font-family:var(--mono);font-size:12.5px;
+    background:var(--card-2);border:1px solid var(--line);
+    border-radius:6px;padding:2px 8px;color:var(--cyan);
+    word-break:break-all;
+  }
+  .kv{display:grid;grid-template-columns:190px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:20px 0;font-size:14px}
+  .kv>div{padding:11px 16px;border-bottom:1px solid rgba(37,48,77,.55)}
+  .kv>div:nth-last-child(-n+2){border-bottom:none}
+  .kv .k{color:var(--txt-faint);background:rgba(24,32,54,.5)}
+  .kv .v{color:var(--txt)}
+
+  /* figure */
+  figure{margin:28px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px 14px;overflow-x:auto}
+  figure svg{display:block;margin:0 auto;max-width:100%;height:auto}
+  figcaption{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--txt-faint);text-align:center}
+
+  /* steps */
+  .steps{margin:22px 0;counter-reset:step}
+  .step{
+    position:relative;padding:4px 0 4px 54px;margin:20px 0;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    position:absolute;left:0;top:2px;
+    width:38px;height:38px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-weight:700;font-size:14px;
+    color:var(--cyan);
+    background:rgba(77,216,230,.08);
+    border:1px solid rgba(77,216,230,.35);
+  }
+  .step b{display:block;font-size:15.5px;margin-bottom:4px}
+  .step p{font-size:14px;color:var(--txt-dim);margin:4px 0}
+
+  /* roadmap timeline */
+  .timeline{margin:30px 0;position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--violet),var(--gold))}
+  .phase{position:relative;margin:26px 0}
+  .phase::before{
+    content:"";position:absolute;left:-27px;top:8px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--cyan);
+  }
+  .phase.p2::before{border-color:var(--violet)}
+  .phase.p3::before{border-color:var(--gold)}
+  .phase .ph-tag{font-size:12.5px;font-family:var(--mono);letter-spacing:.15em;color:var(--cyan);font-weight:700}
+  .phase.p2 .ph-tag{color:var(--violet)}
+  .phase.p3 .ph-tag{color:var(--gold)}
+  .phase h5{font-size:17px;font-weight:750;margin:4px 0 8px}
+  .phase ul{list-style:none;padding:0;margin:8px 0 0}
+  .phase ul li{
+    font-size:14px;color:var(--txt-dim);margin:7px 0;padding-left:20px;position:relative;
+  }
+  .phase ul li::before{content:"▸";position:absolute;left:0;color:var(--cyan-dim)}
+
+  /* footer */
+  footer{
+    margin-top:90px;padding-top:28px;border-top:1px solid var(--line);
+    color:var(--txt-faint);font-size:13px;text-align:center;line-height:2;
+  }
+  @media (max-width:640px){
+    .kv{grid-template-columns:1fr}
+    .kv .k{border-bottom:none}
+    body{font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="tag">QUANTUMCAT · C13 · RESEARCH</div>
+    <h1>后量子身份之上：<br><span class="grad">从 C13 到后量子 Swap、域名与 NFT</span></h1>
+    <p class="sub">基于 BSC 主网上已部署的 QuantumCat C13 合约体系，梳理其架构与定位，论证「身份 ID 即钱包地址 · 类 L2 执行层」的发展前景，并给出可落地的生态开发路线。</p>
+    <div class="meta">
+      <span>网络 <b>BNB Smart Chain · Chain ID 56</b></span>
+      <span>密码学 <b>哈希签名 · C13（SPHINCS+ 思路）</b></span>
+      <span>性质 <b>研究探讨 · 非投资建议</b></span>
+    </div>
+    <nav class="toc">
+      <a href="#s0">摘要</a>
+      <a href="#s1">现状与架构</a>
+      <a href="#s2">「BSC 内置 L2」定位</a>
+      <a href="#s3">前景分析</a>
+      <a href="#s4">可开发方向</a>
+      <a href="#s5">路线图</a>
+      <a href="#s6">风险与结论</a>
+      <a href="#s7">附录</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ 摘要 ============ -->
+<section id="s0">
+  <div class="sec-head"><span class="sec-num">00</span><h2>摘要</h2></div>
+  <p class="lead">QuantumCat C13 目前已经在 BSC 主网上落地了一个最小但完整的闭环：<strong>本地生成后量子密钥 → 链上注册身份 → 铸造测试代币 → 用 C13 签名完成身份转账</strong>。它最独特的价值不在于代币本身，而在于它已经在 BSC 上建立了一套<strong>与 BSC 原生密码学完全异构的账户体系</strong>——有自己的助记词、自己的密钥、自己的账户空间（C13SmartAccount），而 BSC 只承担「结算与燃料」的角色。</p>
+  <div class="cards c3">
+    <div class="card hl"><div class="k">核心论点一</div><h5>它天然是一个「内置 L2」的雏形</h5><p>独立密码学 + 独立助记词 + 链上合约账户 + 链下签名/链上验证，这正是 L2 的结构特征。缺的只是批量执行与链下状态管理。</p></div>
+    <div class="card hl"><div class="k">核心论点二</div><h5>身份 ID 可以成为「钱包地址」</h5><p>Identity ID = keccak256(公钥)，配合后量子域名解析，用户转账可以只输入「名字」而非 0x 长地址，且地址本身抗量子。</p></div>
+    <div class="card hl"><div class="k">核心论点三</div><h5>生态三件套均可开发</h5><p>后量子 Swap（撮合层 + BSC 结算）、后量子域名（PQ-Name 注册表）、后量子 NFT（铸造到身份账户），复用现有 Factory / Verifier 即可起步。</p></div>
+  </div>
+  <div class="callout"><b>一句话总结：</b>C13 现在是「BSC 上的一层后量子身份协议」。顺着现有架构往前走一步——把逐笔验证升级为批量结算、把身份 ID 升级为可读地址——它就能演化为一个真正的<strong>「后量子执行层」</strong>，Swap、域名、NFT 都是这个执行层上的第一批应用。</div>
+</section>
+
+<!-- ============ 01 现状 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>现状与架构：C13 已经搭好了什么</h2></div>
+  <h3 class="sub-h">C13 是什么</h3>
+  <p>QuantumCat C13 是一个运行在 <em>BNB Smart Chain 主网（Chain ID 56）</em> 上的实验性后量子身份项目。它探索用<em>基于哈希函数的数字签名</em>（与 NIST FIPS 205 / SLH-DSA 同属一个研究方向的自研 C13 实现）来构建链上身份，并附带一个用于测试的 C13 代币。需要强调：这是研究方向探索，<strong>不是已证明的抗量子安全、未经过独立审计、也未获得 NIST 认证</strong>。</p>
+  <p>但恰恰因为它是「实验性的自研实现 + 主网真实部署」，它的架构对二次开发非常友好：合约体系简单、角色清晰、验证路径独立。</p>
+
+  <h3 class="sub-h">当前架构：五个角色各司其职</h3>
+  <figure>
+    <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans SC','PingFang SC',sans-serif">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#5a6a8f"/>
+        </marker>
+        <linearGradient id="gcard" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1a2340"/><stop offset="1" stop-color="#131a2e"/>
+        </linearGradient>
+      </defs>
+      <!-- 用户侧 -->
+      <rect x="30" y="40" width="230" height="120" rx="14" fill="url(#gcard)" stroke="#4dd8e6" stroke-opacity=".55"/>
+      <text x="145" y="72" text-anchor="middle" fill="#4dd8e6" font-size="12" letter-spacing="2">用户侧 · 浏览器本地</text>
+      <text x="145" y="100" text-anchor="middle" fill="#e6ecf8" font-size="15" font-weight="700">C13 身份密钥</text>
+      <text x="145" y="124" text-anchor="middle" fill="#9aa8c7" font-size="11.5">独立助记词（BIP-39）本地派生</text>
+      <text x="145" y="143" text-anchor="middle" fill="#9aa8c7" font-size="11.5">私钥永不上链、永不出浏览器</text>
+
+      <!-- BSC钱包 -->
+      <rect x="30" y="310" width="230" height="110" rx="14" fill="url(#gcard)" stroke="#e8c06a" stroke-opacity=".5"/>
+      <text x="145" y="342" text-anchor="middle" fill="#e8c06a" font-size="12" letter-spacing="2">用户侧 · BSC 钱包</text>
+      <text x="145" y="368" text-anchor="middle" fill="#e6ecf8" font-size="15" font-weight="700">传统 EOA 钱包</text>
+      <text x="145" y="392" text-anchor="middle" fill="#9aa8c7" font-size="11.5">ECDSA 密钥（与 C13 无关）</text>
+      <text x="145" y="408" text-anchor="middle" fill="#9aa8c7" font-size="11.5">只负责提交交易、支付 BNB Gas</text>
+
+      <!-- BSC 链上层 -->
+      <rect x="330" y="30" width="540" height="410" rx="18" fill="#0f1526" stroke="#25304d"/>
+      <text x="600" y="62" text-anchor="middle" fill="#67748f" font-size="12" letter-spacing="3">BNB SMART CHAIN 主网 · 结算层</text>
+
+      <rect x="365" y="90" width="220" height="100" rx="12" fill="url(#gcard)" stroke="#8f7bff" stroke-opacity=".55"/>
+      <text x="475" y="120" text-anchor="middle" fill="#8f7bff" font-size="12">Identity Factory</text>
+      <text x="475" y="144" text-anchor="middle" fill="#e6ecf8" font-size="13.5" font-weight="700">注册公钥 → 身份 ID</text>
+      <text x="475" y="166" text-anchor="middle" fill="#9aa8c7" font-size="11.5">创建并解析 C13SmartAccount</text>
+
+      <rect x="625" y="90" width="215" height="100" rx="12" fill="url(#gcard)" stroke="#8f7bff" stroke-opacity=".55"/>
+      <text x="732" y="120" text-anchor="middle" fill="#8f7bff" font-size="12">C13 Verifier</text>
+      <text x="732" y="144" text-anchor="middle" fill="#e6ecf8" font-size="13.5" font-weight="700">链上验证 C13 签名</text>
+      <text x="732" y="166" text-anchor="middle" fill="#9aa8c7" font-size="11.5">哈希签名验签逻辑</text>
+
+      <rect x="365" y="230" width="220" height="100" rx="12" fill="url(#gcard)" stroke="#4dd8e6" stroke-opacity=".55"/>
+      <text x="475" y="260" text-anchor="middle" fill="#4dd8e6" font-size="12">C13SmartAccount</text>
+      <text x="475" y="284" text-anchor="middle" fill="#e6ecf8" font-size="13.5" font-weight="700">身份的合约账户</text>
+      <text x="475" y="306" text-anchor="middle" fill="#9aa8c7" font-size="11.5">C13 余额记在这里</text>
+
+      <rect x="625" y="230" width="215" height="100" rx="12" fill="url(#gcard)" stroke="#e8c06a" stroke-opacity=".55"/>
+      <text x="732" y="260" text-anchor="middle" fill="#e8c06a" font-size="12">C13 测试代币</text>
+      <text x="732" y="284" text-anchor="middle" fill="#e6ecf8" font-size="13.5" font-weight="700">BEP-20 式接口</text>
+      <text x="732" y="306" text-anchor="middle" fill="#9aa8c7" font-size="11.5">铸造入金到身份账户</text>
+
+      <text x="600" y="375" text-anchor="middle" fill="#67748f" font-size="11.5">身份转账路径：C13 签名授权 → 钱包提交交易 → Verifier 验签 → 代币从 SmartAccount 转出</text>
+
+      <!-- arrows -->
+      <path d="M260,100 L360,130" stroke="#5a6a8f" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+      <text x="285" y="90" fill="#67748f" font-size="10.5">公钥注册</text>
+      <path d="M260,140 L360,330" stroke="#5a6a8f" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+      <text x="268" y="248" fill="#67748f" font-size="10.5">C13 签名随交易上链</text>
+      <text x="268" y="263" fill="#67748f" font-size="10.5">由 Verifier 验签</text>
+      <path d="M145,310 L145,160" stroke="#e8c06a" stroke-opacity=".6" stroke-width="1.6" fill="none" marker-end="url(#arr)" stroke-dasharray="5 4"/>
+      <text x="160" y="235" fill="#a08b4a" font-size="10.5">提交交易 + Gas</text>
+      <path d="M585,140 L620,140" stroke="#5a6a8f" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+      <path d="M475,190 L475,225" stroke="#5a6a8f" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+      <path d="M732,190 L732,225" stroke="#5a6a8f" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+      <path d="M640,280 L590,280" stroke="#5a6a8f" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+    </svg>
+    <figcaption>图 1 · QuantumCat C13 现有架构：C13 身份授权 + BSC 钱包提交，身份与钱包职责彻底分离</figcaption>
+  </figure>
+
+  <h3 class="sub-h">已部署的合约（BSC 主网）</h3>
+  <div class="kv">
+    <div class="k">Identity Factory</div><div class="v"><span class="addr">0x2240dCa2D77492a6135097543b2593746ee4C3bf</span> — 注册 64 字节 C13 公钥，生成身份 ID，创建并解析 C13SmartAccount</div>
+    <div class="k">C13 Verifier</div><div class="v"><span class="addr">0xd0DCE325d9DA4FBF661D3E40EA6e77D0911927C4</span> — 验证身份转账使用的 C13 哈希签名</div>
+    <div class="k">C13 测试代币</div><div class="v"><span class="addr">0x92dd4dc46b493ab55e5d7628debe74aef1bd5ca1</span> — 名称/符号 C13，18 位精度，最大供应量 10 亿，每次铸造 100,000 C13 / 0.001 BNB，每钱包限 2 次、全局限 10,000 次</div>
+    <div class="k">身份 ID 定义</div><div class="v">Identity ID = <span class="addr">keccak256(C13 公钥)</span>（bytes32）——这是一个可以对外公开、可作收款标识的确定性身份标识</div>
+  </div>
+
+  <div class="callout"><b>对开发者最重要的一点：</b>Factory（身份注册表）+ Verifier（验签器）+ SmartAccount（合约账户）这三件套，本质上是一个<strong>可复用的后量子账户抽象基础设施</strong>。C13 代币只是它的第一个「示范应用」。Swap、域名、NFT 都可以直接架在这三件套之上，而不需要重写密码学部分。</div>
+</section>
+
+<!-- ============ 02 定位 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>定位解读：「内置于 BSC 的后量子账户层」</h2></div>
+  <p class="lead">关于 C13，有一个广为流传的直觉描述非常准确：<strong>「类似于在 BSC 上内置了一个 L2，因为它跟 BSC 用的不是同一套密码学，有自己的助记词」</strong>。这一节把这个直觉展开成严谨的技术对照。</p>
+
+  <h3 class="sub-h">为什么说它「像 L2」：结构上的四点吻合</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>L2 的结构特征</th><th>C13 的对应实现</th><th>吻合度</th></tr>
+    <tr><td><b>独立密钥体系</b><br><span class="faint">用户在 L2 上有自己的账户私钥</span></td><td>C13 有自己的 BIP-39 助记词，本地派生哈希签名密钥，与 BSC 钱包的 ECDSA 私钥<b>完全无关</b></td><td class="good">完全吻合</td></tr>
+    <tr><td><b>独立账户空间</b><br><span class="faint">L2 有自己的地址空间</span></td><td>每个身份对应一个 C13SmartAccount 合约账户，余额与资产记在身份账户而非普通 EOA 地址</td><td class="good">完全吻合</td></tr>
+    <tr><td><b>链下产生授权，链上结算</b><br><span class="faint">L2 在链下/侧路执行，最终在 L1 结算</span></td><td>C13 签名在浏览器本地生成，BSC 钱包只负责「搬运」交易并支付 Gas，Verifier 在链上给出最终裁决</td><td class="good">完全吻合</td></tr>
+    <tr><td><b>密码学异构</b><br><span class="faint">部分 L2 用不同虚拟机/证明系统</span></td><td>C13 用哈希签名替代 ECDSA——这是与 BSC 密码学<strong>根本不同</strong>的一层，正是「后量子」的立足点</td><td class="good">完全吻合</td></tr>
+  </table></div>
+
+  <h3 class="sub-h">与真正 L2 的差距：目前缺的三块</h3>
+  <ul class="list">
+    <li><strong>没有批量执行：</strong>当前每笔身份转账都单独打包成一笔 BSC 交易、单独验签。真正的 L2/执行层会把大量操作聚合后一次性提交，摊薄成本。</li>
+    <li><strong>没有链下状态：</strong>余额等状态全部实时记在 BSC 合约里，没有「链下账本 + 链上承诺」的模式，因此也无法获得 L2 那种吞吐量提升。</li>
+    <li><strong>没有信任最小化的证明：</strong>目前依赖合约本身正确执行，没有引入状态根、欺诈证明或有效性证明之类的机制来约束运营者。</li>
+  </ul>
+  <div class="callout"><b>结论：</b>C13 现在的准确定位是「<strong>BSC 上的后量子身份层 / 账户层</strong>」——L2 的「形」（异构密码学、独立账户）已经具备，L2 的「神」（批量执行、链下状态）还没有。而这个差距，恰好就是<strong>后量子 Swap 可以率先补上的东西</strong>（见 04 章方案 C）。</div>
+
+  <h3 class="sub-h">一张图看清演进方向</h3>
+  <figure>
+    <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans SC','PingFang SC',sans-serif">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#5a6a8f"/>
+        </marker>
+        <linearGradient id="gstage" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1a2340"/><stop offset="1" stop-color="#131a2e"/>
+        </linearGradient>
+      </defs>
+      <!-- stage 1 -->
+      <rect x="30" y="70" width="250" height="170" rx="14" fill="url(#gstage)" stroke="#4dd8e6" stroke-opacity=".6"/>
+      <text x="155" y="100" text-anchor="middle" fill="#4dd8e6" font-size="12" letter-spacing="2">当前 · 已实现</text>
+      <text x="155" y="128" text-anchor="middle" fill="#e6ecf8" font-size="16" font-weight="700">身份层</text>
+      <text x="155" y="156" text-anchor="middle" fill="#9aa8c7" font-size="12">逐笔签名 · 逐笔上链验证</text>
+      <text x="155" y="178" text-anchor="middle" fill="#9aa8c7" font-size="12">C13 代币转账闭环</text>
+      <text x="155" y="200" text-anchor="middle" fill="#9aa8c7" font-size="12">身份 ID = keccak(公钥)</text>
+      <!-- stage 2 -->
+      <rect x="330" y="70" width="250" height="170" rx="14" fill="url(#gstage)" stroke="#8f7bff" stroke-opacity=".6"/>
+      <text x="455" y="100" text-anchor="middle" fill="#8f7bff" font-size="12" letter-spacing="2">下一步 · 可开发</text>
+      <text x="455" y="128" text-anchor="middle" fill="#e6ecf8" font-size="16" font-weight="700">账户抽象层</text>
+      <text x="455" y="156" text-anchor="middle" fill="#9aa8c7" font-size="12">身份 ID → 可读域名地址</text>
+      <text x="455" y="178" text-anchor="middle" fill="#9aa8c7" font-size="12">域名 · NFT · 登录 · 多签</text>
+      <text x="455" y="200" text-anchor="middle" fill="#9aa8c7" font-size="12">批量验签降低 Gas</text>
+      <!-- stage 3 -->
+      <rect x="630" y="70" width="250" height="170" rx="14" fill="url(#gstage)" stroke="#e8c06a" stroke-opacity=".6"/>
+      <text x="755" y="100" text-anchor="middle" fill="#e8c06a" font-size="12" letter-spacing="2">远期 · 愿景</text>
+      <text x="755" y="128" text-anchor="middle" fill="#e6ecf8" font-size="16" font-weight="700">后量子执行层</text>
+      <text x="755" y="156" text-anchor="middle" fill="#9aa8c7" font-size="12">链下撮合 · 批量结算（类 L2）</text>
+      <text x="755" y="178" text-anchor="middle" fill="#9aa8c7" font-size="12">PQ-Swap / 状态承诺</text>
+      <text x="755" y="200" text-anchor="middle" fill="#9aa8c7" font-size="12">BSC 只做最终结算层</text>
+      <!-- arrows -->
+      <path d="M280,155 L325,155" stroke="#5a6a8f" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+      <path d="M580,155 L625,155" stroke="#5a6a8f" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+      <text x="450" y="285" text-anchor="middle" fill="#67748f" font-size="11.5">演进主线：身份层 → 账户抽象层 → 后量子执行层（类 L2）</text>
+      <text x="450" y="310" text-anchor="middle" fill="#67748f" font-size="11.5">BSC 始终是结算层：付 Gas、最终性、数据可用性</text>
+    </svg>
+    <figcaption>图 2 · C13 的三级演进路线：从「身份层」到「后量子执行层」，越来越接近内置 L2</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 03 前景 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>前景分析：需求、机会与硬约束</h2></div>
+  <h3 class="sub-h">需求侧：为什么后量子身份有真实需求</h3>
+  <div class="cards c3">
+    <div class="card"><div class="k">威胁背景</div><h5>量子计算的长期挑战</h5><p>今天的 ECDSA / Ed25519 等公钥签名，理论上可被足够规模的量子计算机攻破（Shor 算法方向）。虽然时间表不确定，但<strong>密码学设计问题现在就值得研究</strong>——这正是项目文档的自我定位。</p></div>
+    <div class="card"><div class="k">「先存后解」</div><h5>Harvest Now, Decrypt Later</h5><p>攻击者可以今天截存链上公开的公钥；一旦未来量子算力成熟，即可推导出对应私钥、伪造任意签名并冒充身份。公钥在链上是<strong>永久公开</strong>的，而<strong>身份恰恰是最需要长期有效的资产</strong>——这是后量子身份叙事最有说服力的切入点。</p></div>
+    <div class="card"><div class="k">标准化东风</div><h5>NIST 后量子标准已落地</h5><p>2024 年 NIST 发布 FIPS 203/204/205，其中 FIPS 205（SLH-DSA，基于 SPHINCS+）正是哈希签名路线。行业迁移讨论升温，以太坊/BSC 社区的抗量子议题持续被提及。方向上「顺势」。</p></div>
+  </div>
+
+  <h3 class="sub-h">供给侧：C13 架构自带的四个机会点</h3>
+  <ul class="list">
+    <li><strong>叙事稀缺性：</strong>「运行中的后量子链上身份」在 BSC 生态里几乎没有同型竞品。大多数 PQC 项目停留在论文或测试网，C13 已经有主网可交互闭环。</li>
+    <li><strong>身份 ID 是「可读地址」的原材料：</strong>keccak256(公钥) 得到的 bytes32 天然适合作为身份主键，一旦叠加域名系统，「名字即地址」的产品体验立刻成立（详见 04 章）。</li>
+    <li><strong>合约账户体系天然适合 Account Abstraction 浪潮：</strong>智能账户 + 链上验签器的结构与 ERC-4337 的思路同构，可以搭上账户抽象的生态习惯（社交恢复、批操作、代理支付 Gas）。</li>
+    <li><strong>BSC 的成本结构适合起步：</strong>相比以太坊主网，BSC 的 Gas 便宜得多，对「签名较大、验证较贵」的哈希签名方案更友好——大体积密码学材料上链的可行性更高。</li>
+  </ul>
+
+  <h3 class="sub-h">硬约束：必须正视的四个挑战</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>挑战</th><th>具体表现</th><th>应对思路</th></tr>
+    <tr><td><b>签名尺寸与验证成本</b></td><td>哈希签名（SPHINCS+ 一系）的签名通常以 KB 计，远大于 ECDSA 的 65 字节；链上逐笔验证的 Gas 开销是结构性压力。C13 是自研实现，实际参数以合约为准</td><td>批量验签、Merkle 承诺聚合、限制单交易验签次数；BSC 低 Gas 基础是缓冲垫</td></tr>
+    <tr><td><b>生态兼容性</b></td><td>钱包、区块浏览器、交易所、现有 DEX 都不认识「SmartAccount + C13 签名」的流转路径（项目文档自己也明确提示了这点）</td><td>自建入口（App + SDK），提供 BEP-20 只读兼容层，逐步接 ERC-4337 生态</td></tr>
+    <tr><td><b>未审计的自研密码学</b></td><td>C13 不是 FIPS 205 合规实现，未经过独立密码学审查与合约审计，这是安全叙事的最大短板</td><td>引入外部审计、公开测试向量、考虑给出向标准算法（如 SLH-DSA）对齐/迁移的路径</td></tr>
+    <tr><td><b>竞争格局</b></td><td>若行业大规模迁移，FIPS 204（ML-DSA）等签名更小更快，可能成为事实标准；大链自身也会做协议层抗量子升级</td><td>差异化定位在「身份 + 可读地址 + 应用层体验」而非纯算法竞争；保持算法可替换设计</td></tr>
+  </table></div>
+
+  <h3 class="sub-h">前景小结</h3>
+  <div class="callout"><b>判断：</b>后量子身份的<strong>大周期叙事成立但节奏偏慢</strong>（量子威胁落地时间不确定）；C13 的现实机会窗口在于<strong>「跑在主网上的差异化实验」+「身份即地址的产品体验」</strong>——在大众还感知不到量子威胁时，先用可读域名、Swap、NFT 等应用把身份层的用户价值做出来，让「抗量子」成为底层红利而非唯一卖点。</div>
+</section>
+
+<!-- ============ 04 方向 ============ -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>可开发方向：后量子 Swap · 身份 ID · 域名 · NFT</h2></div>
+  <p class="lead">以下按「地基 → 旗舰应用 → 生态扩展」的顺序展开五个方向。所有方向均复用已有的 Factory / Verifier / SmartAccount 三件套，新增的都是应用层合约与前端体验。</p>
+
+  <!-- 4.1 身份 ID -->
+  <h3 class="sub-h">方向一：身份 ID 即钱包地址（PQ-Address，一切方向的地基）</h3>
+  <p>这是整个生态最核心的产品理念：<strong>用户对外不再报 0x 开头的 BSC 地址，而是报自己的「身份 ID」或「身份域名」</strong>。技术上已经具备一半——Identity ID = keccak256(公钥) 是确定性的、可公开的、可作收款标识的主键；Factory 已经能从身份 ID 解析出 C13SmartAccount。</p>
+  <div class="cards c2">
+    <div class="card hl"><div class="k">收款体验</div><h5>「转账给名字，而不是 0x…」</h5><p>发起转账时输入身份 ID（或域名），前端实时调用 Factory 解析出 SmartAccount 并校验公钥指纹——收款方确认时看到的不是一串无意义十六进制，而是「对方身份的名字 + 公钥指纹」，<strong>误转风险大幅下降</strong>。</p></div>
+    <div class="card"><div class="k">地址可移植</div><h5>身份跟随密钥，不绑定某条链</h5><p>身份由 C13 密钥决定而不是由链上地址决定。未来同一身份可以注册到多条链（Factory 可多链部署），<strong>一个名字、一个身份、多链资产</strong>——这是普通 EOA 地址做不到的。</p></div>
+  </div>
+  <ul class="list">
+    <li><strong>展示层改造：</strong>浏览器与钱包 App 里，把 SmartAccount 地址渲染为「身份 ID 缩写 + 域名 + 公钥指纹 emoji/图形化」，让用户形成「这就是我的地址」的心智。</li>
+    <li><strong>防钓鱼：</strong>身份 ID 与公钥一一对应，任何仿冒地址都无法伪造出相同的 ID/指纹，天然带一层可视化校验。</li>
+    <li><strong>隐私分层（远期）：</strong>同一密钥可派生多个子身份（如付款身份 / 收款身份），对外展示不同 ID 但共用一把恢复短语。</li>
+  </ul>
+
+  <!-- 4.2 Swap -->
+  <h3 class="sub-h">方向二：后量子 Swap（PQ-Swap，旗舰应用）</h3>
+  <p>设想中的后量子 Swap 是「<strong>内置于 BSC 的 L2</strong>」：交易双方用的是 C13 密码学（有自己的助记词），撮合与授权发生在 C13 身份空间内，而 BSC 只负责结算。按投入从低到高给出三个可并行的方案。</p>
+
+  <h4 class="mini-h">方案 A · 订单簿 + Relayer：最快落地（纯合约层）</h4>
+  <div class="steps">
+    <div class="step"><b>C13 签名下限价单（链下）</b><p>用户在浏览器里用自己的 C13 身份对「以 X 价卖出若干 C13/买入 BNB」签名，生成后量子授权单。此时<strong>不花任何 Gas</strong>，订单本身零成本。</p></div>
+    <div class="step"><b>Relayer 撮合并提交（链上）</b><p>任何人（通常是无许可的中继者）收集撮合成交的订单，把双方 C13 签名与成交结果打包成一笔 BSC 交易提交，代付 Gas——这与 intent-based DEX / ERC-4337 Bundler 的模式同构。</p></div>
+    <div class="step"><b>Verifier 验签结算（链上）</b><p>合约验证两张订单的 C13 签名均真实、价格与数量匹配，然后在两个 SmartAccount 之间完成资产交割。撮合错误 / 签名伪造的提交会被整体拒绝。</p></div>
+  </div>
+  <div class="callout"><b>方案 A 的本质：</b>「<strong>授权在后量子世界，结算在 BSC</strong>」——这正是「内置 L2」体验的第一步：用户全程只接触 C13 身份与助记词，BSC 与 BNB Gas 被 relayer 完全隐藏在后台。开发量约等于一个新应用层合约 + 撮合服务，<strong>可优先落地</strong>。</div>
+
+  <h4 class="mini-h">方案 B · AMM 池：身份账户间的流动性</h4>
+  <ul class="list">
+    <li>流动性池由智能合约持有（如 C13/BNB 池），任何人可用 BNB 直接参与；身份账户持币方通过 C13 签名授权的 swap 路径进出。</li>
+    <li>身份侧的每一笔操作（加池、撤池、兑换）都走 <strong>C13 签名 → relayer 提交 → Verifier 验签</strong> 的统一通道，与代币转账路径复用同一套安全模型。</li>
+    <li>适合做 MVP：功能聚焦「C13 ↔ BNB」一个池，验证经济模型与用户习惯后再扩展。</li>
+  </ul>
+
+  <h4 class="mini-h">方案 C · 批量结算执行层：真正的「内置 L2」形态（远期）</h4>
+  <p>把方案 A 的 relayer 升级为<strong>运营者/结算器（Settler）</strong>，把逐笔验签升级为<strong>批量提交</strong>，就得到一个结构完整的类 L2 执行层：</p>
+  <figure>
+    <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans SC','PingFang SC',sans-serif">
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#5a6a8f"/>
+        </marker>
+        <linearGradient id="gl2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1a2340"/><stop offset="1" stop-color="#131a2e"/>
+        </linearGradient>
+      </defs>
+      <!-- users -->
+      <rect x="25" y="30" width="200" height="95" rx="12" fill="url(#gl2)" stroke="#4dd8e6" stroke-opacity=".5"/>
+      <text x="125" y="62" text-anchor="middle" fill="#4dd8e6" font-size="11.5">用户 A · C13 身份</text>
+      <text x="125" y="88" text-anchor="middle" fill="#9aa8c7" font-size="11">签名交易意图</text>
+      <rect x="25" y="145" width="200" height="95" rx="12" fill="url(#gl2)" stroke="#4dd8e6" stroke-opacity=".5"/>
+      <text x="125" y="177" text-anchor="middle" fill="#4dd8e6" font-size="11.5">用户 B · C13 身份</text>
+      <text x="125" y="203" text-anchor="middle" fill="#9aa8c7" font-size="11">签名交易意图</text>
+      <rect x="25" y="260" width="200" height="95" rx="12" fill="url(#gl2)" stroke="#4dd8e6" stroke-opacity=".5"/>
+      <text x="125" y="292" text-anchor="middle" fill="#4dd8e6" font-size="11.5">用户 C · C13 身份</text>
+      <text x="125" y="318" text-anchor="middle" fill="#9aa8c7" font-size="11">签名交易意图</text>
+      <!-- offchain engine -->
+      <rect x="300" y="60" width="250" height="280" rx="16" fill="url(#gl2)" stroke="#8f7bff" stroke-opacity=".65"/>
+      <text x="425" y="92" text-anchor="middle" fill="#8f7bff" font-size="12" letter-spacing="2">链下 · PQ 执行层</text>
+      <text x="425" y="122" text-anchor="middle" fill="#e6ecf8" font-size="15" font-weight="700">C13 撮合引擎（Settler）</text>
+      <text x="425" y="152" text-anchor="middle" fill="#9aa8c7" font-size="11.5">订单簿 / AMM 逻辑在链下执行</text>
+      <text x="425" y="174" text-anchor="middle" fill="#9aa8c7" font-size="11.5">批量收集 C13 签名授权</text>
+      <text x="425" y="196" text-anchor="middle" fill="#9aa8c7" font-size="11.5">生成批量验签承诺（Merkle 根）</text>
+      <text x="425" y="218" text-anchor="middle" fill="#9aa8c7" font-size="11.5">更新链下状态（余额/挂单）</text>
+      <text x="425" y="252" text-anchor="middle" fill="#e8c06a" font-size="11.5" font-weight="700">结算批次 Batch #N</text>
+      <text x="425" y="276" text-anchor="middle" fill="#9aa8c7" font-size="11.5">N 笔交易 = 1 笔 BSC 交易</text>
+      <text x="425" y="298" text-anchor="middle" fill="#9aa8c7" font-size="11.5">Gas 摊薄至 1/N，relayer 代付</text>
+      <text x="425" y="322" text-anchor="middle" fill="#9aa8c7" font-size="11.5">用户全程零 BNB 感知</text>
+      <!-- BSC -->
+      <rect x="630" y="100" width="245" height="210" rx="16" fill="#0f1526" stroke="#e8c06a" stroke-opacity=".55"/>
+      <text x="752" y="132" text-anchor="middle" fill="#e8c06a" font-size="12" letter-spacing="2">BSC 主网 · 结算层</text>
+      <text x="752" y="160" text-anchor="middle" fill="#e6ecf8" font-size="14" font-weight="700">批量结算合约</text>
+      <text x="752" y="188" text-anchor="middle" fill="#9aa8c7" font-size="11.5">提交批次 + Merkle 根</text>
+      <text x="752" y="210" text-anchor="middle" fill="#9aa8c7" font-size="11.5">Verifier 批量验签</text>
+      <text x="752" y="232" text-anchor="middle" fill="#9aa8c7" font-size="11.5">争议期 / 挑战窗口（可选）</text>
+      <text x="752" y="254" text-anchor="middle" fill="#9aa8c7" font-size="11.5">状态根上链</text>
+      <text x="752" y="278" text-anchor="middle" fill="#9aa8c7" font-size="11.5">最终数据可用性</text>
+      <!-- arrows -->
+      <path d="M225,77 L295,110" stroke="#5a6a8f" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+      <path d="M225,190 L295,190" stroke="#5a6a8f" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+      <path d="M225,305 L295,270" stroke="#5a6a8f" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+      <path d="M550,190 L625,190" stroke="#e8c06a" stroke-opacity=".7" stroke-width="2" fill="none" marker-end="url(#arr3)"/>
+      <text x="585" y="180" text-anchor="middle" fill="#a08b4a" font-size="10.5">批次提交</text>
+      <text x="450" y="372" text-anchor="middle" fill="#67748f" font-size="11.5">链下执行 · 链上结算 · 用户只持有 C13 身份（自己的助记词）</text>
+    </svg>
+    <figcaption>图 3 · PQ-Swap 方案 C：C13 身份在链下签名与撮合，BSC 只接收批量结算——结构上就是一个「内置在 BSC 的后量子 L2」</figcaption>
+  </figure>
+  <ul class="list">
+    <li><strong>批量验签是关键工程点：</strong>把 N 个 C13 签名的验证组织成一棵 Merkle 树，链上先验证聚合根、再按需验证单叶子；或将逐笔验签移入结算合约的批量入口，把 N 笔交易的固定开销（交易基础成本、存储更新）合并，摊薄 Gas。</li>
+    <li><strong>提款安全阀：</strong>即便链下引擎作恶或停摆，用户仍可凭 C13 签名直接在 BSC 上走「强制提款」路径赎回资产——安全底线始终由主网合约兜底，这是「内置 L2」而非「托管所」的本质区别。</li>
+    <li><strong>优先级判断：</strong>方案 A 先落地拿到真实用户与数据，方案 B 同步小范围验证，方案 C 在批量验签的 Gas 基准测试达标后启动——三步走而不是一步到位。</li>
+  </ul>
+
+  <!-- 4.3 域名 -->
+  <h3 class="sub-h">方向三：后量子域名系统（PQ-Name，身份 ID 的可读化外壳）</h3>
+  <p>域名是让「身份 ID 即钱包地址」真正可用的关键一环：用户记不住 bytes32，但记得住 <span class="addr">cat.c13</span> 这样的名字。</p>
+  <div class="kv">
+    <div class="k">注册表合约</div><div class="v">新增一个 PQNameRegistry：把 <b>域名 → 身份 ID → C13SmartAccount</b> 三级映射写上链；注册/续费/设置解析记录由 BSC 钱包付 Gas 发起，与现有身份注册流程一致</div>
+    <div class="k">持有权归属</div><div class="v">域名直接挂接在 C13 身份之下：域名的持有与转让用 <b>C13 签名授权</b>——域名本身成为「后量子资产」，与身份同寿命</div>
+    <div class="k">解析方向</div><div class="v">正向：域名 → 身份 ID → 账户地址 → 可查公钥；反向：账户 → 身份 ID → 域名（方便钱包与浏览器展示）</div>
+    <div class="k">定价模型</div><div class="v">短域名溢价 + 年费制（参照 ENS 习惯）；费用进协议金库，为后续开发提供可持续资金（注意合规披露）</div>
+  </div>
+  <ul class="list">
+    <li><strong>产品体验：</strong>转账界面输入「cat.c13」→ 实时解析 → 展示身份 ID 与公钥指纹 → 确认发送。整个流程用户完全不必看到 0x 地址。</li>
+    <li><strong>扩展功能：</strong>子域名分发（社区/团队身份）、域名作为登录凭证（见方向五）、域名作为 NFT 转让（与方向四打通）。</li>
+    <li><strong>卖点组合：</strong>「你的名字 = 你的钱包 = 抗量子身份」——三个卖点一句话讲完，传播成本极低。</li>
+  </ul>
+
+  <!-- 4.4 NFT -->
+  <h3 class="sub-h">方向四：后量子 NFT（PQ-NFT，身份生态的价值载体）</h3>
+  <p>NFT 合约同样铸造到 C13SmartAccount，流转必须走 C13 签名路径——「抗量子收藏品」天然与身份体系耦合。</p>
+  <div class="cards c2">
+    <div class="card"><div class="k">基础形态</div><h5>抗量子收藏品 / 纪念品</h5><p>限量铸造的 QuantumCat 主题系列，每枚 NFT 的持有记录与转移签名都在后量子密码学体系内。作为社区文化资产与身份体系的「首批居民」。</p></div>
+    <div class="card"><div class="k">实用形态</div><h5>身份凭证 / 灵魂绑定代币（SBT）</h5><p>POAP 式活动凭证、社区成员徽章、域名持有凭证等 <strong>与身份不可分离</strong> 的标记——SBT 与后量子身份是天然组合：绑定的是「长期身份」而非「可丢弃的地址」。</p></div>
+  </div>
+  <ul class="list">
+    <li><strong>兼容策略：</strong>对外暴露类 ERC-721 的只读接口（totalSupply、tokenURI、查询持有者），让第三方浏览器能展示；写入操作走 C13 签名通道。与 C13 代币的「BEP-20 兼容 + 身份转账」策略保持一致。</li>
+    <li><strong>与域名打通：</strong>域名本身可发行为 PQ-NFT，持有即可设置解析记录——「可交易的后量子域名」，直接复刻 ENS 已验证的产品逻辑。</li>
+    <li><strong>与 Swap 打通：</strong>PQ-NFT 在 PQ-Swap 上以「签名挂单 + relayer 结算」的方式挂卖，买卖双方全程只用身份。</li>
+  </ul>
+
+  <!-- 4.5 延伸 -->
+  <h3 class="sub-h">方向五：延伸矩阵（低成本高杠杆的应用层）</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>应用</th><th>形态</th><th>价值</th></tr>
+    <tr><td><b>PQ 登录</b><span class="faint">（Sign-In With C13）</span></td><td>网站下发挑战值，用户以 C13 身份签名回复，验证方用链上注册的公钥核验</td><td>把「后量子身份」变成 Web 登录凭证，走出钱包场景；与域名组合即「用名字登录」</td></tr>
+    <tr><td><b>PQ 多签金库</b></td><td>多个 C13 身份共同控制一个智能账户，M-of-N 签名聚合后执行</td><td>后量子时代的 DAO/团队资产方案；签名聚合顺便为 Swap 批量验签积累技术</td></tr>
+    <tr><td><b>Gas 代付 / 无 Gas 体验</b></td><td>relayer/bundler 统一代付 BNB，向身份用户按月订阅或从资产内扣</td><td>用户「只见 C13 不见 BNB」，是「内置 L2」体验闭环的必要拼图</td></tr>
+    <tr><td><b>ERC-4337 桥接</b></td><td>把 C13SmartAccount 包装成 4337 兼容智能账户，接入 EntryPoint 生态的 bundler 与 paymaster 基建</td><td>借成熟生态的钱包、SDK 与支付基础设施，绕开自建分发</td></tr>
+    <tr><td><b>跨链身份</b></td><td>同一 C13 公钥注册到多条链的 Factory 实例，身份 ID 不变</td><td>「一个身份，多链资产」；为远期跨链 PQ-Swap 结算铺路</td></tr>
+  </table></div>
+
+  <h3 class="sub-h">五方向优先级一览</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>方向</th><th>开发成本</th><th>前置依赖</th><th>独特卖点</th><th>建议时序</th></tr>
+    <tr><td><b>身份 ID 即地址</b></td><td class="good">低</td><td>Factory（已有）</td><td>名字即地址、公钥指纹防钓鱼</td><td><span class="good">最优先</span></td></tr>
+    <tr><td><b>PQ 域名</b></td><td class="mid">中</td><td>身份 ID 体系</td><td>可读地址 + 可交易数字资产</td><td><span class="good">最优先</span></td></tr>
+    <tr><td><b>PQ-Swap 方案 A</b></td><td class="mid">中</td><td>域名、relayer 服务</td><td>无 Gas 感知的后量子交易</td><td><span class="good">优先</span>（与域名并行）</td></tr>
+    <tr><td><b>PQ-Swap 方案 B / NFT</b></td><td class="mid">中</td><td>方案 A 的用户与数据</td><td>身份账户内的流动性与收藏品</td><td class="mid">第二梯队</td></tr>
+    <tr><td><b>PQ-Swap 方案 C（类 L2）</b></td><td class="bad">高</td><td>批量验签 Gas 达标、安全审计</td><td>完整的后量子执行层</td><td class="mid">验证后再启动</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 05 路线图 ============ -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>建议路线图：三个阶段</h2></div>
+  <div class="timeline">
+    <div class="phase">
+      <div class="ph-tag">PHASE 1 · 近期 · 打地基</div>
+      <h5>安全可信 + 可读地址</h5>
+      <ul>
+        <li>独立密码学审查与合约审计（Verifier / Factory / 代币），公开测试向量与 C13 参数说明</li>
+        <li>PQ 域名注册表（PQNameRegistry）上线，实现「域名 → 身份 ID → 账户」解析</li>
+        <li>身份转账 UI 升级：收款框支持输入域名/身份 ID + 公钥指纹校验</li>
+        <li>SDK / 钱包类 App：C13 身份的生成、恢复、签名能力组件化，供第三方集成</li>
+      </ul>
+    </div>
+    <div class="phase p2">
+      <div class="ph-tag">PHASE 2 · 中期 · 做应用</div>
+      <h5>身份生态三件套</h5>
+      <ul>
+        <li>PQ-Swap 方案 A（订单簿 + relayer）主网 MVP：C13 签名授权、relayer 代付、链上验签交割</li>
+        <li>PQ-NFT 系列：收藏品 + 身份凭证（SBT）；域名发行 PQ-NFT 化</li>
+        <li>批量验签研究：Merkle 批量承诺的 Gas 基准测试，确定方案 C 可行阈值</li>
+        <li>PQ 登录（SIWC）与 PQ 多签金库的参考实现</li>
+      </ul>
+    </div>
+    <div class="phase p3">
+      <div class="ph-tag">PHASE 3 · 远期 · 变结构</div>
+      <h5>后量子执行层（类 L2）</h5>
+      <ul>
+        <li>链下撮合引擎 + 批量结算合约：N 笔身份交易合并为 1 笔 BSC 交易</li>
+        <li>强制提款安全阀 + 争议窗口，保证链下引擎停摆时资产可自主赎回</li>
+        <li>跨链 Factory 部署：同一身份多链注册与结算</li>
+        <li>评估向 NIST 标准算法（SLH-DSA 等）对齐或支持多算法可插拔，降低自研密码学的长期风险</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><b>排序逻辑：</b>先修「安全与可读」（没有审计与可读地址，一切应用都长不大）；再用 Swap/NFT 拿到真实用户与交易数据；最后才值得投入类 L2 的批量执行基建——每一步都以上一步的验证结果为前提，避免为愿景提前透支。</div>
+</section>
+
+<!-- ============ 06 风险 ============ -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>风险、局限与结论</h2></div>
+  <h3 class="sub-h">必须如实传达的风险</h3>
+  <ul class="list">
+    <li><strong>实验性密码学：</strong>C13 是自研哈希签名实现，未宣称已证明抗量子、未通过独立审计、非 NIST 认证。任何对外表述都应保持项目文档一贯的谨慎口径。</li>
+    <li><strong>主网即真实：</strong>合约在 BSC 主网，铸造与转账消耗真实 BNB，交易不可逆；C13 定位为测试代币，不代表流动性、上所承诺或投资价值。</li>
+    <li><strong>助记词单点风险：</strong>C13 恢复短语丢失即身份资产不可找回；被窃取则身份可能被冒充。长期身份更需要离线备份习惯与（远期的）多签/社交恢复机制。</li>
+    <li><strong>合约权限：</strong>代币合约设有 owner（可转让所有权、可提取合约内 BNB），交互前应核对已验证源码与链上状态。</li>
+    <li><strong>生态兼容鸿沟：</strong>第三方钱包/DEX/交易所目前不理解身份转账路径，「BEP-20 兼容」不等于「第三方可用」——短期需完全依赖自建入口。</li>
+  </ul>
+
+  <h3 class="sub-h">结论</h3>
+  <div class="cards c3">
+    <div class="card hl"><div class="k">定位</div><h5>已具其形</h5><p>异构密码学、独立助记词、合约账户、链上验签——「BSC 内置 L2」的结构要素 C13 已经全部具备。</p></div>
+    <div class="card hl"><div class="k">路径</div><h5>三步演进</h5><p>身份层 → 账户抽象层（域名、NFT、登录）→ 后量子执行层（批量结算的 PQ-Swap），每步复用现有三件套。</p></div>
+    <div class="card hl"><div class="k">关键</div><h5>先补两课</h5><p>安全审计与可读地址是所有应用的前置条件；抗量子是底层红利，产品体验（名字即地址、无 Gas 感知）才是用户抓手。</p></div>
+  </div>
+  <div class="callout risk"><b>免责声明：</b>本报告为技术研究与生态设想探讨，不构成投资建议、安全承诺或产品发布计划。报告中所有前瞻性内容均为方向性论证，实际开发应以独立安全审计、Gas 成本实测与合规评估为前提。C13 为实验性测试代币，请勿将其宣传为投资产品。</div>
+</section>
+
+<!-- ============ 07 附录 ============ -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>附录：官方入口与参考资料</h2></div>
+  <h3 class="sub-h">项目官方入口</h3>
+  <div class="kv">
+    <div class="k">项目指南</div><div class="v"><a href="https://quantumcatcoin.github.io/home/doc/" style="color:var(--cyan)" target="_blank" rel="noopener">quantumcatcoin.github.io/home/doc/</a> — 官方使用指南（本报告事实依据的主要来源）</div>
+    <div class="k">身份注册页</div><div class="v"><a href="https://quantumcatcoin.github.io/home/" style="color:var(--cyan)" target="_blank" rel="noopener">quantumcatcoin.github.io/home/</a> — C13 身份创建 / 注册 / 查询</div>
+    <div class="k">测试应用</div><div class="v"><a href="https://quantumcatcoin.github.io/home/test/" style="color:var(--cyan)" target="_blank" rel="noopener">quantumcatcoin.github.io/home/test/</a> — 完整体验：密钥生成、注册、铸造、身份转账</div>
+    <div class="k">Identity Factory</div><div class="v"><a href="https://bscscan.com/address/0x2240dCa2D77492a6135097543b2593746ee4C3bf" style="color:var(--cyan)" target="_blank" rel="noopener">BscScan · 0x2240dCa2…4C3bf</a></div>
+    <div class="k">C13 Verifier</div><div class="v"><a href="https://bscscan.com/address/0xd0DCE325d9DA4FBF661D3E40EA6e77D0911927C4" style="color:var(--cyan)" target="_blank" rel="noopener">BscScan · 0xd0DCE325…27C4</a></div>
+    <div class="k">C13 测试代币</div><div class="v"><a href="https://bscscan.com/address/0x92dd4dc46b493ab55e5d7628debe74aef1bd5ca1" style="color:var(--cyan)" target="_blank" rel="noopener">BscScan · 0x92dd4dc4…d5ca1</a>（测试代币）</div>
+  </div>
+  <h3 class="sub-h">背景阅读</h3>
+  <ul class="list">
+    <li>NIST 后量子密码学项目总览：<a href="https://www.nist.gov/pqc" style="color:var(--cyan)" target="_blank" rel="noopener">nist.gov/pqc</a></li>
+    <li>FIPS 205 · SLH-DSA（基于 SPHINCS+ 的无状态哈希签名标准）：<a href="https://csrc.nist.gov/pubs/fips/205/final" style="color:var(--cyan)" target="_blank" rel="noopener">csrc.nist.gov/pubs/fips/205/final</a> — 了解哈希签名路线的权威背景（不代表 C13 获得认证）</li>
+    <li>BIP-39 助记词词表（项目所引用的英文词表来源）：Bitcoin BIPs 仓库</li>
+  </ul>
+  <div class="callout warn"><b>安全提醒：</b>任何页面在输入恢复短语前，都应核对网址与页面来源；官方客服永远不会索要助记词或私钥。合约地址请以钱包弹窗中显示的为准，与上表逐位核对。</div>
+</section>
+
+<footer>
+  <div>本报告基于 QuantumCat C13 公开文档与 BSC 主网已部署合约信息撰写，仅为技术研究与生态设想探讨。</div>
+  <div>C13 为实验性测试代币，项目未宣称已证明抗量子安全性、未通过独立审计或 NIST 认证。本报告不构成任何投资建议。</div>
+  <div>QuantumCat C13 · 后量子生态发展研究报告 · 全中文版</div>
+</footer>
+
+</div>
+</body>
+</html>
